@@ -5,6 +5,7 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Vic (Sécurité / Conformité), Timothé (Tech Lead)
+- **ADR liés** : ADR-0002 (paiement), ADR-0004 (géolocalisation)
 
 ## 1. Contexte
 
@@ -67,12 +68,15 @@ Comment protéger les données des utilisateurs (profil, localisation, messageri
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que…
+### Option retenue
 
-- ✅ Impacts positifs : …
-- ❌ Impacts négatifs / risques : …
-- Condition de réexamen : …
+**Option X**, parce que… (relier aux facteurs de décision)
 
-## Liens
+### Impacts
 
-- ADR liés : 0002 (paiement), 0004 (géolocalisation)
+- ✅ Positifs : …
+- ❌ Négatifs / risques : …
+
+### Condition de réexamen
+
+…

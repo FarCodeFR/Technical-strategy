@@ -5,6 +5,8 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
+- **ADR liés** : ADR-0002 (paiement), ADR-0003 (infrastructure), ADR-0008 (benchmark comparatif de stacks, sur lequel s'appuie la décision)
+- **Documents liés** : `../adr.md` (note de cadrage), `../Architecture-cible.md` (équipe et budget par horizon)
 
 ## 1. Contexte
 
@@ -102,9 +104,3 @@ Faut-il garder, faire évoluer ou remplacer la stack actuelle (Next.js + Firebas
 ### Condition de réexamen
 
 …
-
-## Liens
-
-- `../adr.md` — note de cadrage
-- `../Architecture-cible.md` — équipe et budget par horizon
-- ADR liés : 0002 (paiement), 0003 (infrastructure), 0008 (benchmark comparatif de stacks, sur lequel s'appuie la décision)

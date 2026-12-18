@@ -94,7 +94,7 @@ Performance · Compétences · Coût global · Support · Disponibilité · Fiab
 | ADR-0005 — Architecture hexagonale | `docs/adr/0005-architecture-hexagonale.md` | 🟡 Gabarit posé — à compléter |
 | ADR-0006 — Données personnelles, sécurité, RGPD | `docs/adr/0006-donnees-personnelles-securite.md` | 🟡 Gabarit posé — à compléter |
 | ADR-0007 — Stratégie de rendu | `docs/adr/0007-strategie-de-rendu.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0008 — Benchmark comparatif de stacks (atelier 3) | `docs/adr/0008-benchmark-stacks.md` | 🟡 Gabarit posé — pondération à fixer, puis notation |
+| ADR-0008 — Benchmark comparatif de stacks (atelier 3) | `docs/adr/0008-benchmark-stacks.md` | 🟡 Rédigé — à valider en groupe |
 | Restitution finale | — | ⚪ Séance 6 |
 
 Légende : 🔴 à faire · 🟡 en cours · 🟢 terminé · ⚪ non démarré
@@ -114,7 +114,7 @@ Les ADR portent sur les horizons **1 an** et **3 ans**, car les 6 mois sont déj
 | 0005 | Architecture hexagonale | Applicatif | Comment isoler le métier pour évoluer vers modulith puis microservices sans réécriture ? | Couches techniques · Hexagonale · Découpage par fonctionnalité | Proposée |
 | 0006 | Données personnelles, sécurité et RGPD | Applicatif | Comment protéger les données utilisateurs et respecter le RGPD ? | Firebase seul · Renfort applicatif · Délégation aux prestataires | Proposée |
 | 0007 | Stratégie de rendu des pages | Applicatif | Quel mode de rendu Next.js par type de page (pics ×10, SEO, fraîcheur) ? | Tout SSR · Tout SSG · Rendu par type de page | Proposée |
-| 0008 | Benchmark comparatif de stacks (atelier 3) | Applicatif | Quelle stack backend / hébergement retenir, selon des critères pondérés fixés avant la notation ? | Next.js + Firebase · Next.js + API + PostgreSQL sur conteneurs managés · Microservices sur Kubernetes | Proposée |
+| 0008 | Benchmark comparatif de stacks (atelier 3) | Applicatif | Quelle stack backend / hébergement retenir pour l'horizon 1 an, en préparant la cible 3 ans ? | Next.js + Firebase · Next.js + API + PostgreSQL sur conteneurs managés · Microservices sur Kubernetes | Proposée |
 
 > Ajouter une ligne à **chaque nouvel ADR**.
 
@@ -155,6 +155,7 @@ La **date du statut** est mise à jour à chaque changement de statut.
 - **Statut** : Proposée | À valider | Validée | Remplacée par ADR-XXXX | Dépréciée
 - **Date du statut** : AAAA-MM-JJ
 - **Auteurs** : …
+- **ADR liés** : ADR-XXXX (sujet), …
 
 ## 1. Contexte
 
@@ -183,12 +184,21 @@ Critères de choix : performance, coût, sécurité, scalabilité, compétences,
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que… (argumentation reliée aux facteurs de décision)
+### Option retenue
 
-- Impacts positifs : …
-- Impacts négatifs / risques : …
-- Condition de réexamen : …
+**Option X**, parce que… (argumentation reliée aux facteurs de décision)
+
+### Impacts
+
+- ✅ Positifs : …
+- ❌ Négatifs / risques : …
+
+### Condition de réexamen
+
+…
 ```
+
+> Un ADR contient **uniquement** l'en-tête et les sections 1 à 6 : les liens vers les autres ADR et documents vont dans l'en-tête (**ADR liés**, **Documents liés**), pas dans une section en plus.
 
 ### Règles de qualité
 
@@ -251,7 +261,7 @@ Critères de choix : performance, coût, sécurité, scalabilité, compétences,
 
 ### Pour chaque ADR (0001 à 0008)
 
-- [ ] En-tête complet : **produit**, **type** (applicatif / fonctionnel), **statut**, **date du statut**, auteurs
+- [ ] En-tête complet : **produit**, **type** (applicatif / fonctionnel), **statut**, **date du statut**, auteurs, ADR liés
 - [ ] **1. Contexte** : situation, contraintes, horizons 1 an et 3 ans
 - [ ] **2. Parties prenantes** : rôle et intérêt de chacun dans la décision
 - [ ] **3. Énoncé du problème** : une question précise à trancher
@@ -269,7 +279,7 @@ Critères de choix : performance, coût, sécurité, scalabilité, compétences,
 - [ ] `0005-architecture-hexagonale.md` complété
 - [ ] `0006-donnees-personnelles-securite.md` complété
 - [ ] `0007-strategie-de-rendu.md` complété
-- [ ] `0008-benchmark-stacks.md` complété : pondération fixée **avant** la notation, recommandation et conditions où elle serait fausse
+- [ ] `0008-benchmark-stacks.md` complété
 
 ### Dossier global
 

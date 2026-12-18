@@ -5,6 +5,7 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
+- **ADR liés** : ADR-0001 (stack)
 
 ## 1. Contexte
 
@@ -67,12 +68,15 @@ Comment organiser le code pour que le métier reste isolé et que l'évolution m
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que…
+### Option retenue
 
-- ✅ Impacts positifs : …
-- ❌ Impacts négatifs / risques : …
-- Condition de réexamen : …
+**Option X**, parce que… (relier aux facteurs de décision)
 
-## Liens
+### Impacts
 
-- ADR liés : 0001 (stack)
+- ✅ Positifs : …
+- ❌ Négatifs / risques : …
+
+### Condition de réexamen
+
+…
