@@ -1,10 +1,10 @@
-# ADR-0002 : Service Paiement
+# ADR-0002 : Service de paiement
 
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
-- **Auteurs** : Vic (Sécurité) + Timothé (Tech Lead)
+- **Auteurs** : Vic (Sécurité / Conformité), Timothé (Tech Lead)
 
 ## 1. Contexte
 
@@ -80,12 +80,15 @@ Faut-il construire le paiement nous-mêmes ou le déléguer à un prestataire, e
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que…
+### Option retenue
 
-- ✅ Impacts positifs : …
-- ❌ Impacts négatifs / risques : …
-- Condition de réexamen : …
+**Option X**, parce que… (relier aux facteurs de décision)
 
-## Liens
+### Impacts
 
-- ADR liés : 0001 (stack), 0003 (infrastructure), 0006 (données personnelles / sécurité)
+- ✅ Positifs : …
+- ❌ Négatifs / risques : …
+
+### Condition de réexamen
+
+…
