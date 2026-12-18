@@ -1,14 +1,13 @@
 # Looply — Dossier d'architecture (ADR)
 
-> Marketplace de seconde main (vêtements et objets déco) mettant en relation des particuliers, avec **géolocalisation** et **paiement en ligne**.
+> Marketplace de seconde main pour les vêtements et les objets déco, avec recherche de proximité et paiement en ligne entre particuliers.
 
-Ce dépôt documente les **décisions d'architecture** de Looply sous forme d'ADR (_Architecture Decision Record_) : un document court, versionné avec le code, qui enregistre une décision et son contexte, pour que la prochaine équipe comprenne **pourquoi** ce choix a été fait.
+Ce dépôt documente les décisions d'architecture de Looply sous forme d'ADR (*Architecture Decision Record*). Chaque document expose un problème, les options comparées, le choix proposé, ses conséquences et les conditions de réexamen.
 
-- **Cours :** Stratégie technique — M2 Lead Developer Front-End, ECV Nantes (groupe B)
-- **Auteurs :** Julie (Produit / Business), Émilie (Architecte / Infra), Vic (Sécurité / Conformité), Timothé (Tech Lead)
-- **Dernière mise à jour :** 27/11/2026
-
----
+- **Cours** : Stratégie technique — M2 Lead Developer Front-End, ECV Nantes, groupe B.
+- **Auteurs** : Julie (Produit / Business), Émilie (Architecte / Infra), Vic (Sécurité / Conformité), Timothé (Tech Lead).
+- **Dernière mise à jour** : 18/12/2026.
+- **État du dossier** : les huit ADR sont rédigés et au statut **À valider**. La validation collective et les vérifications sur l'application restent à réaliser.
 
 ## Sommaire
 
@@ -17,268 +16,263 @@ Ce dépôt documente les **décisions d'architecture** de Looply sous forme d'AD
 3. [Structure du dépôt](#3-structure-du-dépôt)
 4. [Livrables et avancement](#4-livrables-et-avancement)
 5. [Registre des ADR](#5-registre-des-adr)
-6. [Convention de rédaction d'un ADR](#6-convention-de-rédaction-dun-adr)
+6. [Convention de rédaction](#6-convention-de-rédaction)
 7. [Principes d'architecture](#7-principes-darchitecture)
-8. [Architecture cible : 6 mois, 1 an, 3 ans](#8-architecture-cible--6-mois-1-an-3-ans)
+8. [Architecture cible](#8-architecture-cible)
 9. [Workflow de contribution](#9-workflow-de-contribution)
 10. [Checklist de restitution](#10-checklist-de-restitution)
 
----
-
 ## 1. Objectif du dépôt
 
-Garder une trace **claire, datée et justifiée** de chaque décision technique structurante :
+Garder une trace claire, datée et justifiée de chaque décision structurante : pourquoi ce choix, avec quelles contraintes, quels compromis et quand le réexaminer.
 
-- Pourquoi cette option plutôt qu'une autre ?
-- Quelles contraintes et quels critères ont guidé le choix ?
-- Quelles en sont les conséquences, et quand faut-il réexaminer la décision ?
-
-**Règle de base : un ADR = une décision structurante.** Chaque élément demandé (stack, infrastructure, paiement…) dispose de son propre fichier.
-
----
+**Un ADR = une décision structurante.** La [synthèse du dossier](docs/adr.md) relie les décisions ; l'[architecture cible](docs/Architecture-cible.md) décrit leur trajectoire, l'équipe et les hypothèses économiques.
 
 ## 2. Contexte du projet
 
 ### Besoins fonctionnels
 
-Géolocalisation · Paiement en ligne · Gestion des profils · Gestion de la recherche · Gestion des annonces · Gestion des disponibilités
+- Géolocalisation et recherche d'annonces à proximité.
+- Paiement en ligne, suivi des commandes et reversement aux vendeurs.
+- Gestion des profils, des annonces, des disponibilités et des échanges.
 
 ### Contraintes
 
-- Projet initié par un profil non technique via du **no-code / low-code** (stack actuelle : Next.js + Firebase)
-- **Pics de trafic ×10** à absorber
-- Priorisation des tâches nécessaire (ressources limitées)
-- Conformité **PSD2** pour le paiement
-- Équipe en croissance : 2 devs → 6 devs → équipe étendue
+- Projet lancé par un profil non technique en no-code / low-code, sur Next.js et Firebase.
+- Pics de trafic ×10 à absorber ; volumes absolus et durée des pics à mesurer.
+- Ressources limitées, avec une croissance de 2 à 6 profils de développement à un an.
+- Protection des données personnelles et exigences liées au paiement, traitées dans les ADR dédiés.
+- Migration progressive pour conserver la capacité de livrer des fonctionnalités.
 
-### Critères de décision (_decision drivers_)
-
-Performance · Compétences · Coût global · Support · Disponibilité · Fiabilité · Sécurité · Scalabilité
-
----
+Les cinq axes transversaux sont la **scalabilité**, la **fiabilité**, la **sécurité**, l'**évolution métier** et la **maintenabilité**. Le coût global, les compétences, la disponibilité et le support complètent l'analyse.
 
 ## 3. Structure du dépôt
 
 ```text
 .
-├── README.md                                      # Ce fichier
+├── readme.md
 └── docs/
-    ├── adr.md                                     # ADR global : contexte, besoins, options, décision
-    ├── Architecture-cible.md                      # Architecture, équipe, budget à 6 mois / 1 an / 3 ans
+    ├── adr.md
+    ├── Architecture-cible.md
     └── adr/
-        ├── 0001-stack-technique.md                 # ADR-0001
-        ├── 0002-service-paiement.md               # ADR-0002
-        ├── 0003-infrastructure-kubernetes.md      # ADR-0003
-        ├── 0004-geolocalisation.md                # ADR-0004
-        ├── 0005-architecture-hexagonale.md        # ADR-0005
-        ├── 0006-donnees-personnelles-securite.md  # ADR-0006
-        ├── 0007-strategie-de-rendu.md             # ADR-0007
-        ├── 0008-benchmark-stacks.md               # ADR-0008 (atelier 3)
-        └── ...
+        ├── 0001-stack-technique.md
+        ├── 0002-service-paiement.md
+        ├── 0003-infrastructure-kubernetes.md
+        ├── 0004-geolocalisation.md
+        ├── 0005-architecture-hexagonale.md
+        ├── 0006-donnees-personnelles-securite.md
+        ├── 0007-strategie-de-rendu.md
+        └── 0008-benchmark-stacks.md
 ```
 
-**Nommage :** `NNNN-titre-en-kebab-case.md` — numérotation séquentielle sur 4 chiffres, jamais réutilisée.
-
----
+**Nommage** : `NNNN-titre-en-kebab-case.md`, avec une numérotation séquentielle sur quatre chiffres, jamais réutilisée. Le nom historique du fichier 0003 est conservé ; son contenu compare Kubernetes aux solutions managées.
 
 ## 4. Livrables et avancement
 
-| Livrable | Fichier | Statut |
-| -------- | ------- | ------ |
-| ADR global (contexte, options, décision finale) | `docs/adr.md` | 🟡 En cours — options 2 et 3 à compléter, décision à rédiger |
-| Architecture cible 6 mois / 1 an / 3 ans | `docs/Architecture-cible.md` | 🟡 En cours — budgets, déclencheurs et cible 3 ans à finaliser |
-| ADR-0001 — Choix de la stack technique | `docs/adr/0001-stack-technique.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0002 — Service de paiement | `docs/adr/0002-service-paiement.md` | 🟡 Contexte rédigé — parties prenantes, options et décision à compléter |
-| ADR-0003 — Infrastructure / Kubernetes | `docs/adr/0003-infrastructure-kubernetes.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0004 — Géolocalisation | `docs/adr/0004-geolocalisation.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0005 — Architecture hexagonale | `docs/adr/0005-architecture-hexagonale.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0006 — Données personnelles, sécurité, RGPD | `docs/adr/0006-donnees-personnelles-securite.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0007 — Stratégie de rendu | `docs/adr/0007-strategie-de-rendu.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0008 — Benchmark comparatif de stacks (atelier 3) | `docs/adr/0008-benchmark-stacks.md` | 🟡 Gabarit posé — pondération à fixer, puis notation |
-| Restitution finale | — | ⚪ Séance 6 |
+- **[Synthèse des décisions](docs/adr.md)** : rédigée, avec contexte, options, choix proposés et ordre de mise en œuvre ; à valider.
+- **[Architecture cible](docs/Architecture-cible.md)** : trajectoire, organisation et critères de déclenchement documentés ; coûts partiels calculés à partir des hypothèses initiales. Rémunérations, locaux, charges employeur et devis de services restent à confirmer.
+- **ADR 0001 à 0007** : contextes, parties prenantes, facteurs, options, décisions et conséquences complétés ; à valider.
+- **[Benchmark 0008](docs/adr/0008-benchmark-stacks.md)** : pondération et notes préexistantes conservées, calculs vérifiés, limites et conditions de réexamen précisées ; à valider.
+- **Restitution finale** : support pour la séance 6 non présent dans le dépôt.
 
-Légende : 🔴 à faire · 🟡 en cours · 🟢 terminé · ⚪ non démarré
-
----
+L'avancement distingue la rédaction terminée, la validation par le groupe et la mise en œuvre dans l'application. Aucun test de charge ni déploiement n'est attesté par ce dépôt documentaire.
 
 ## 5. Registre des ADR
 
-Les ADR portent sur les horizons **1 an** et **3 ans**, car les 6 mois sont déjà réalisés. Un ADR est créé pour **chaque élément de décision identifié dans `docs/adr.md`** :
+Tous les ADR portent le statut **À valider**, daté du **18/12/2026**. Les décisions concernent principalement les horizons un et trois ans, les six mois constituant l'existant déclaré.
 
-| N°   | Titre | Type | Question à trancher | Options à comparer | Statut |
-| ---- | ----- | ---- | ------------------- | ------------------ | ------ |
-| 0001 | Choix de la stack technique | Applicatif | Garder, faire évoluer ou remplacer la stack actuelle selon l'horizon (1 an, 3 ans) ? | Next.js + Firebase (monolithe) · Modulith · Microservices | Proposée |
-| 0002 | Service de paiement | Applicatif | Construire ou déléguer le paiement (PSD2, pics ×10, équipe de 6 devs) ? | Paiement dans le monolithe · Prestataire (Stripe Connect, Mangopay, PayPal) · Service interne dédié | Proposée |
-| 0003 | Infrastructure et scalabilité | Applicatif | Comment absorber les pics ×10 et suivre l'application en direct ? | Hébergement managé actuel · Kubernetes · Autre approche managée | Proposée |
-| 0004 | Géolocalisation et recherche de proximité | Fonctionnel | Comment proposer une recherche par distance sans exposer l'adresse exacte ? | Geohash Firestore · Base géospatiale dédiée · API externe + recherche maison | Proposée |
-| 0005 | Architecture hexagonale | Applicatif | Comment isoler le métier pour évoluer vers modulith puis microservices sans réécriture ? | Couches techniques · Hexagonale · Découpage par fonctionnalité | Proposée |
-| 0006 | Données personnelles, sécurité et RGPD | Applicatif | Comment protéger les données utilisateurs et respecter le RGPD ? | Firebase seul · Renfort applicatif · Délégation aux prestataires | Proposée |
-| 0007 | Stratégie de rendu des pages | Applicatif | Quel mode de rendu Next.js par type de page (pics ×10, SEO, fraîcheur) ? | Tout SSR · Tout SSG · Rendu par type de page | Proposée |
-| 0008 | Benchmark comparatif de stacks (atelier 3) | Applicatif | Quelle stack backend / hébergement retenir, selon des critères pondérés fixés avant la notation ? | Next.js + Firebase · Next.js + API + PostgreSQL sur conteneurs managés · Microservices sur Kubernetes | Proposée |
+### ADR-0001 — [Choix de la stack technique](docs/adr/0001-stack-technique.md)
 
-> Ajouter une ligne à **chaque nouvel ADR**.
+- **Type** : Applicatif.
+- **Question** : conserver, faire évoluer ou remplacer Next.js + Firebase ?
+- **Options** : conserver l'existant ; adopter un monolithe modulaire ; passer aux microservices.
+- **Choix proposé** : Next.js + API NestJS modulaire + PostgreSQL, avec migration progressive et maintien possible de Firebase Auth et Storage.
 
+### ADR-0002 — [Service de paiement](docs/adr/0002-service-paiement.md)
 
----
+- **Type** : Applicatif.
+- **Question** : comment gérer paiement, commission et reversement sans construire les services financiers ?
+- **Options** : intégration directe dans le monolithe ; module dédié avec prestataire marketplace ; service d'orchestration autonome.
+- **Choix proposé** : module Paiement avec Stripe Connect et parcours hébergés, alternatives prestataires documentées ; extraction conditionnelle.
 
-## 6. Convention de rédaction d'un ADR
+### ADR-0003 — [Infrastructure et scalabilité](docs/adr/0003-infrastructure-kubernetes.md)
+
+- **Type** : Applicatif.
+- **Question** : comment absorber les pics ×10 et exploiter l'application ?
+- **Options** : hébergement managé actuel ; Kubernetes ; conteneurs et base managés.
+- **Choix proposé** : Cloud Run et PostgreSQL managé, avec observabilité, capacité SQL et reprise ; Kubernetes soumis à un besoin démontré.
+
+### ADR-0004 — [Géolocalisation et recherche de proximité](docs/adr/0004-geolocalisation.md)
+
+- **Type** : Fonctionnel.
+- **Question** : comment chercher par distance sans révéler l'adresse d'un particulier ?
+- **Options** : geohash dans Firestore ; PostGIS ; index de recherche externe.
+- **Choix proposé** : PostGIS dans le PostgreSQL commun, avec localisation publique approximative.
+
+### ADR-0005 — [Organisation du code](docs/adr/0005-architecture-hexagonale.md)
+
+- **Type** : Applicatif.
+- **Question** : comment isoler les règles métier et préparer les évolutions ?
+- **Options** : couches techniques ; architecture hexagonale ; regroupement par fonctionnalité sans règles de dépendance.
+- **Choix proposé** : modules métier avec ports et adaptateurs, adoption progressive et frontières de données explicites.
+
+### ADR-0006 — [Données personnelles et sécurité](docs/adr/0006-donnees-personnelles-securite.md)
+
+- **Type** : Applicatif.
+- **Question** : comment protéger profils, localisation, messages et données de transaction ?
+- **Options** : protections Firebase seules ; renfort applicatif ; délégation maximale aux fournisseurs.
+- **Choix proposé** : contrôles applicatifs et mesures organisationnelles en complément des prestataires, avec minimisation, conservation et suppression documentées.
+
+### ADR-0007 — [Stratégie de rendu](docs/adr/0007-strategie-de-rendu.md)
+
+- **Type** : Applicatif.
+- **Question** : comment concilier SEO, fraîcheur et tenue en charge ?
+- **Options** : tout SSR ; tout statique avec client ; rendu adapté au type de page.
+- **Choix proposé** : SSG/ISR pour les contenus publics appropriés, rendu dynamique pour les espaces privés, caches et invalidation explicites.
+
+### ADR-0008 — [Benchmark comparatif de stacks](docs/adr/0008-benchmark-stacks.md)
+
+- **Type** : Applicatif.
+- **Question** : quelle stack backend et quel hébergement répondent le mieux aux critères pondérés ?
+- **Options** : Next.js + Firebase ; Next.js + API + PostgreSQL sur conteneurs managés ; microservices sur Kubernetes.
+- **Choix proposé** : candidat B à un an, avec **3,80 / 5**, sous réserve du budget et des compétences. Les notes ne sont pas des résultats de performance.
+
+Ajouter une entrée au registre pour chaque nouvel ADR.
+
+## 6. Convention de rédaction
 
 ### Statuts
 
-`Proposée` → `À valider` → `Validée` (puis `Remplacée` ou `Dépréciée`)
+- **Proposée** : rédaction en cours.
+- **À valider** : rédaction prête pour relecture par le groupe.
+- **Validée** : décision adoptée collectivement, avec date de validation.
+- **Remplacée** : décision remplacée par un nouvel ADR identifié et lié.
+- **Dépréciée** : décision qui n'est plus applicable, avec motif documenté.
 
-- **Proposée** : rédaction en cours par l'auteur
-- **À valider** : relecture par le groupe
-- **Validée** : décision adoptée collectivement
-
-La **date du statut** est mise à jour à chaque changement de statut.
+La date du statut est mise à jour à chaque changement. Compléter un document ne vaut pas validation collective.
 
 ### Types
 
-- **Applicatif** : décision technique (stack, infrastructure, architecture…)
-- **Fonctionnel** : décision liée au métier ou au produit (parcours, règles de gestion…)
+- **Applicatif** : décision technique, d'infrastructure, de sécurité ou d'organisation du code.
+- **Fonctionnel** : décision sur le comportement produit ou les règles métier.
 
-### Règle d'immutabilité
+### Immutabilité
 
-**Un ADR validé n'est jamais modifié.** Pour changer une décision, on écrit un **nouvel ADR** qui remplace l'ancien :
+Le contenu décisionnel d'un ADR validé n'est pas réécrit. Un nouvel ADR décrit le changement, sa date et le lien vers la décision remplacée. L'ancien reçoit uniquement le statut « Remplacée » et un lien vers son successeur.
 
-- le nouvel ADR indique la **date** et le **lien** vers l'ADR remplacé ;
-- l'ancien passe au statut `Remplacée` et pointe vers le nouveau (« Remplacée par ADR-XXXX »).
-
-### Gabarit
+### Gabarit de rédaction
 
 ```markdown
 # ADR-NNNN : Titre de la décision
 
 - **Produit** : Looply
-- **Type** : Applicatif | Fonctionnel
-- **Statut** : Proposée | À valider | Validée | Remplacée par ADR-XXXX | Dépréciée
+- **Type** : Applicatif ou Fonctionnel
+- **Statut** : Proposée
 - **Date du statut** : AAAA-MM-JJ
-- **Auteurs** : …
+- **Auteurs** : personnes et rôles
 
 ## 1. Contexte
 
-Situation, besoins, contraintes (pics ×10, équipe, budget, conformité…).
+Décrire l'existant, les besoins, les contraintes et les horizons concernés.
 
 ## 2. Parties prenantes
 
-Qui est concerné et qui valide (Produit, Architecture / Infra, Sécurité, Tech Lead, devs…).
+Lister les personnes, leurs rôles et leur intérêt dans la décision.
 
 ## 3. Énoncé du problème
 
-La question précise à trancher, en une ou deux phrases.
+Formuler la question précise à trancher.
 
 ## 4. Facteurs de décision
 
-Critères de choix : performance, coût, sécurité, scalabilité, compétences, support…
+Relier les critères aux besoins, à l'équipe et au coût global.
 
 ## 5. Options envisagées
 
-1. Option A — description courte
-2. Option B — description courte
-3. Option C — description courte
-
-| Critère | Option A | Option B | Option C |
-| ------- | -------- | -------- | -------- |
+Présenter au moins deux options réelles, dont le maintien de l'existant.
+Pour chacune : description, avantages, limites et adéquation aux critères.
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que… (argumentation reliée aux facteurs de décision)
+Indiquer le choix, ses raisons, la trajectoire, les conséquences positives
+et négatives, ainsi que les conditions de réexamen.
 
-- Impacts positifs : …
-- Impacts négatifs / risques : …
-- Condition de réexamen : …
+## Liens
+
+Ajouter les ADR liés et les sources techniques ou réglementaires utilisées.
 ```
 
-### Règles de qualité
+### Règles de qualité et de lisibilité
 
-- **Une décision par fichier**, formulée de façon précise
-- **Au moins deux options réelles** comparées, y compris « ne rien changer »
-- Décision **justifiée par les critères**, pas par une simple préférence
-- Conséquences **négatives assumées** et **condition de réexamen** explicite
-- Cohérence avec `Architecture-cible.md` et avec les principes du § 7
-
----
+- Une décision structurante par fichier, justifiée par les critères.
+- Des options réelles, avec conséquences négatives et condition de réexamen explicites.
+- Une distinction entre faits du dossier, hypothèses proposées et résultats mesurés.
+- Des listes ou sous-sections pour les descriptions longues ; des tableaux uniquement pour des données courtes comparables, comme les notes du benchmark.
+- Des liens Markdown relatifs entre fichiers et des références officielles pour les points techniques ou réglementaires.
+- Une cohérence avec l'architecture cible et les autres ADR.
 
 ## 7. Principes d'architecture
 
-- **Un seul style d'architecture par projet**, mais plusieurs **design patterns** combinables selon les besoins.
-- **Architecture hexagonale** : le métier est au centre, isolé de tout le reste (base de données, framework, API externes). Il ne dépend que de **ports** (interfaces) que les **adaptateurs** implémentent. Une brique technique peut ainsi être testée ou remplacée sans tout casser, ce qui facilite l'évolution monolithe → modulith → microservices.
-- **Stratégie de rendu par type de page** (Next.js) : pages stables (SSG/ISR), fiches annonces (ISR + CDN), pages dynamiques (SSR).
+- **Monolithe modulaire à un an** : définir les domaines avant de multiplier les déploiements.
+- **Architecture hexagonale** : le métier dépend d'interfaces ; les adaptateurs portent les intégrations base, framework et prestataires.
+- **Intégrité métier** : contrôler prix, disponibilité, réservation et transitions de paiement côté serveur, indépendamment du cache.
+- **Protection des données** : limiter les informations collectées et publiées, vérifier les droits et isoler les contenus privés des caches partagés.
+- **Évolution fondée sur des besoins observés** : extraire des services et envisager Kubernetes seulement avec une justification et une capacité d'exploitation.
 
----
+## 8. Architecture cible
 
-## 8. Architecture cible : 6 mois, 1 an, 3 ans
+### À 6 mois — existant déclaré
 
-|                          | **6 mois**                                                                       | **1 an**                                                                   | **3 ans**                                              |
-| ------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **Rôle dans le dossier** | Ce qui est construit maintenant, avec l'équipe et le budget réels (déjà réalisé) | Extractions et renforts prévus, avec leurs **conditions de déclenchement** | **Cible assumée** (plutôt microservices)               |
-| **Architecture**         | Monolithe Next.js + Firebase                                                     | Modulith                                                                   | Microservices (gateway, back, front, services)         |
-| **Développeurs**         | 2                                                                                | 5 + 1 Lead Dev                                                             | 12 + 1 Lead Dev + 1 Lead Tech                          |
-| **Autres rôles**         | 1 designer                                                                       | 1 designer                                                                 | 2 designers, 1 PO (support), 1 Scrum Master, 1 testeur |
-| **Salaire**              | 3 000 € brut / pers.                                                             | 1 800 € / pers.                                                            | 1 800 € / pers.                                        |
-| **Loyer**                | Aucun                                                                            | 1 500 € (open space)                                                       | 700 € (open space)                                     |
-| **Matériel**             | Aucun                                                                            | PC entreprise                                                              | PC entreprise + périphériques sur demande              |
-| **Outils**               | Frais de paiement et d'hébergement                                               | Hébergement évolutif selon le nombre d'utilisateurs                        | Hébergement évolutif selon le nombre d'utilisateurs    |
+- Monolithe Next.js + Firebase.
+- 2 développeurs et 1 designer, soit 3 personnes.
+- Salaire initial indiqué : 3 000 € brut par personne ; pas de loyer ni d'achat matériel prévus.
 
-### Questions auxquelles le dossier doit répondre
+### À 1 an — recommandation
 
-- **À 1 an :** quelles extractions (ex. paiement, notifications) et quels renforts sont prévus, et **à quelle condition** se déclenchent-ils (seuil de trafic, taille d'équipe, incident, coût) ?
-- **À 3 ans :** l'architecture d'aujourd'hui **laisse-t-elle la cible ouverte** ? Quelles décisions prises maintenant (modules découplés, hexagonale, services externalisés) évitent une réécriture ?
-- **Pour chaque horizon :** budget, loyer (sans aller trop loin), organisation, nombre de développeurs, salaire brut employeur.
+- Next.js + API NestJS modulaire, PostgreSQL / PostGIS et conteneurs managés.
+- 5 développeurs, 1 Lead Developer et 1 designer, soit 7 personnes.
+- Montant salarial initial : 1 800 € par personne, nature à confirmer ; loyer envisagé de 1 500 € par mois et postes de travail à financer.
 
----
+### À 3 ans — évolution conditionnelle
+
+- Services autonomes ciblés, point d'entrée commun et données sous la responsabilité de chaque service ; maintien du modulith pour les autres domaines.
+- 12 développeurs, 1 Lead Developer, 1 Lead Tech, 2 designers, 1 PO, 1 Scrum Master et 1 testeur, soit 19 personnes.
+- Montant salarial initial : 1 800 € par personne ; loyer de 700 € par mois à justifier au regard de l'effectif ; équipement et exploitation à financer.
+
+Les [détails de l'architecture cible](docs/Architecture-cible.md) explicitent les calculs, les limites des hypothèses et les conditions de déclenchement. Les montants hérités sont conservés pour traçabilité ; ils ne sont pas présentés comme une grille salariale ou un budget validés.
 
 ## 9. Workflow de contribution
 
-1. **Créer une branche** : `adr/NNNN-titre-court`
-2. **Copier le gabarit** (§ 6) dans `docs/adr/NNNN-titre-court.md`
-3. **Rédiger** l'ADR avec le statut `Proposée`
-4. **Passer le statut à `À valider`** : relecture par au moins un autre membre du groupe (Tech Lead pour la cohérence globale)
-5. **Passer le statut à `Validée`** après validation collective (mettre à jour la date du statut)
-6. **Mettre à jour** le registre (§ 5) et l'avancement (§ 4)
+1. Créer une branche `adr/NNNN-titre-court`.
+2. Copier le gabarit dans un fichier numéroté et rédiger au statut **Proposée**.
+3. Compléter options, conséquences, sources et renvois, puis passer à **À valider**.
+4. Faire relire par au moins un autre membre du groupe ; le Tech Lead vérifie la cohérence globale.
+5. Après validation collective, passer à **Validée** et mettre à jour la date.
+6. Mettre à jour le registre et l'avancement ; créer un nouvel ADR si une décision validée change.
 
-| Rôle                  | Responsabilité                                                 |
-| --------------------- | -------------------------------------------------------------- |
-| Tech Lead             | Cohérence des décisions, tenue du registre, restitution finale |
-| Architecte / Infra    | ADR stack, infrastructure, scalabilité                         |
-| Sécurité / Conformité | PSD2, données personnelles, sécurité des paiements             |
-| Produit / Business    | Besoins, coûts, priorisation, impacts métier                   |
+Responsabilités :
 
----
+- **Timothé — Tech Lead** : cohérence, registre, contrats métier et restitution.
+- **Émilie — Architecte / Infra** : stack, infrastructure, capacité, coûts techniques et reprise.
+- **Vic — Sécurité / Conformité** : paiement, données personnelles et contrôles d'accès.
+- **Julie — Produit / Business** : besoins, priorités, parcours et arbitrages économiques.
 
 ## 10. Checklist de restitution
 
-### Pour chaque ADR (0001 à 0008)
+### Rédaction des ADR
 
-- [ ] En-tête complet : **produit**, **type** (applicatif / fonctionnel), **statut**, **date du statut**, auteurs
-- [ ] **1. Contexte** : situation, contraintes, horizons 1 an et 3 ans
-- [ ] **2. Parties prenantes** : rôle et intérêt de chacun dans la décision
-- [ ] **3. Énoncé du problème** : une question précise à trancher
-- [ ] **4. Facteurs de décision** : critères reliés aux 5 axes d'analyse
-- [ ] **5. Options envisagées** : au moins deux options réelles, avec avantages, inconvénients et comparatif
-- [ ] **6. Décision prise et impacts** : option retenue justifiée par les critères, impacts positifs et négatifs, condition de réexamen
-- [ ] Statut passé à **Validée** après relecture du groupe (date du statut mise à jour)
+- [x] ADR 0001 à 0008 renseignés : métadonnées et six sections attendues.
+- [x] Options, choix justifiés, conséquences négatives et conditions de réexamen documentés.
+- [x] Cinq axes d'analyse couverts dans le dossier.
+- [x] Pondération préexistante conservée, scores du benchmark vérifiés et limites explicites.
+- [x] Grands tableaux remplacés par des listes ; tableau chiffré compact conservé.
+- [x] Registre, synthèse et renvois internes mis à jour.
+- [ ] Relecture du groupe et validation collective de chaque ADR.
 
-### Avancement des ADR
+### Dossier global et préparation de la mise en œuvre
 
-- [ ] `0001-stack-technique.md` complété
-- [ ] `0002-service-paiement.md` complété
-- [ ] `0003-infrastructure-kubernetes.md` complété
-- [ ] `0004-geolocalisation.md` complété
-- [ ] `0005-architecture-hexagonale.md` complété
-- [ ] `0006-donnees-personnelles-securite.md` complété
-- [ ] `0007-strategie-de-rendu.md` complété
-- [ ] `0008-benchmark-stacks.md` complété : pondération fixée **avant** la notation, recommandation et conditions où elle serait fausse
-
-### Dossier global
-
-- [ ] `docs/adr.md` à jour comme note de cadrage, renvoyant vers les ADR 0001 à 0008
-- [ ] `Architecture-cible.md` finalisé : budgets, organisation et salaires cohérents sur les 3 horizons
-- [ ] Conditions de déclenchement des extractions et renforts à 1 an documentées
-- [ ] Cohérence entre l'architecture actuelle et la cible 3 ans justifiée
-- [ ] Les 5 axes d'analyse couverts : **scalabilité** (pics ×10), **fiabilité**, **sécurité**, **évolution métier** (paiement), **maintenabilité** (équipe de 6 devs)
-- [ ] Chiffres cohérents entre les fichiers (nombre de devs, salaires, budget)
-- [ ] Registre (§ 5) et avancement (§ 4) à jour, liens entre fichiers vérifiés
-- [ ] Orthographe relue (ex. « Kubernetes », « PayPal »)
-- [ ] Support de restitution préparé pour la séance 6
+- [x] Trajectoire et conditions de déclenchement documentées à un et trois ans.
+- [x] Effectifs harmonisés et sous-totaux budgétaires explicités.
+- [ ] Hypothèses salariales, locaux, charges employeur et devis confirmés.
+- [ ] Prototype, tests de charge ×10, contrôles du paiement et restauration réalisés dans le projet applicatif.
+- [ ] Support de restitution pour la séance 6 préparé.
