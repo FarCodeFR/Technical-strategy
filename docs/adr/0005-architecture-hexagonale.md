@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-12-03
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
 
 ## 1. Contexte
@@ -118,7 +118,7 @@ Timothé fait vérifier les imports entre modules dans la CI et les revues. Les 
 - **Réexamen** : revoir une frontière si plusieurs fonctionnalités successives imposent de modifier les mêmes modules ensemble, si des dépendances circulaires apparaissent ou si les abstractions ralentissent des opérations sans invariant. Simplifier avant de multiplier les services.
 - **Horizon trois ans** : extraire un module seulement avec un besoin mesuré de capacité ou d'autonomie, un propriétaire identifié et des données dont la responsabilité est claire. Une organisation hexagonale réduit le travail, mais ne supprime pas les problèmes de cohérence distribuée.
 
-## Liens
+### Impacts
 
 - [ADR-0001 — Stack technique](0001-stack-technique.md)
 - [ADR-0002 — Paiement](0002-service-paiement.md)

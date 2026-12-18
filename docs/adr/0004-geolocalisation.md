@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Fonctionnel
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-12-10
 - **Auteurs** : Timothé (Tech Lead), Julie (Produit / Business)
 
 ## 1. Contexte
@@ -93,7 +93,7 @@ Comment rechercher des annonces par distance et par critères métier, tout en m
 - **Condition de réexamen** : après les essais ×10 puis à chaque évolution majeure du catalogue, revoir le choix si les objectifs de latence ou de coût convenus ne sont plus tenus malgré l'optimisation, si la recherche pénalise les commandes ou si la pertinence textuelle exige un moteur spécialisé.
 - **Responsables** : Julie valide la précision du parcours ; Timothé et Émilie présentent les mesures ; Vic examine l'exposition des données avant la mise en production.
 
-## Liens
+### Impacts
 
 - [ADR-0001 — Stack technique](0001-stack-technique.md)
 - [ADR-0003 — Infrastructure et scalabilité](0003-infrastructure-kubernetes.md)

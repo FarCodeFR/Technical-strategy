@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-12-04
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
 
 ## 1. Contexte
@@ -108,7 +108,7 @@ Ces valeurs sont des **hypothèses de travail à valider**, pas des performances
 - **À trois ans** : réexaminer Kubernetes uniquement si des besoins de réseau, d'exécution ou de politiques communes ne sont pas satisfaits par Cloud Run, ou si une comparaison chiffrée démontre un avantage. Exiger une compétence d'exploitation disponible, une couverture des incidents et un prototype représentatif avant changement.
 - **Revue anticipée** : après un incident majeur, des échecs répétés au test de charge ou un dépassement durable du budget. Traiter d'abord le goulet mesuré ; une migration d'orchestrateur ne résout pas une saturation SQL.
 
-## Liens
+### Impacts
 
 - [ADR-0001 — Stack technique](0001-stack-technique.md)
 - [ADR-0002 — Paiement](0002-service-paiement.md)

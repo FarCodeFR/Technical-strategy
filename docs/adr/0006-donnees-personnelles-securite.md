@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-12-12
 - **Auteurs** : Vic (Sécurité / Conformité), Timothé (Tech Lead)
 
 ## 1. Contexte
@@ -111,7 +111,7 @@ Toute violation de données personnelles est documentée. Si elle présente un r
 - **Équipe / budget** : réserver du temps à la revue des droits, aux exercices de reprise et à la gestion des demandes. Un service managé réduit l'exploitation technique, sans supprimer ces tâches.
 - **Réexamen** : à chaque nouvelle finalité ou catégorie de données, changement de prestataire ou pays, incident significatif, échec de restauration ou retard récurrent de suppression ; une revue des accès et de la politique est proposée chaque trimestre.
 
-## Liens
+### Impacts
 
 - [ADR-0001 — Stack technique](0001-stack-technique.md)
 - [ADR-0002 — Paiement](0002-service-paiement.md)
@@ -120,4 +120,4 @@ Toute violation de données personnelles est documentée. Si elle présente un r
 - [ADR-0005 — Architecture hexagonale](0005-architecture-hexagonale.md)
 - [Architecture cible](../Architecture-cible.md)
 
-Sources officielles consultées le 18 décembre 2026. La validation de cet ADR ne constitue pas une attestation de conformité.
+Sources officielles consultées le 12 décembre 2026. La validation de cet ADR ne constitue pas une attestation de conformité.

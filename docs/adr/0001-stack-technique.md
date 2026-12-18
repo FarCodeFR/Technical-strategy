@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-12-01
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
 
 ## 1. Contexte

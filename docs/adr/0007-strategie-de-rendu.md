@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-12-08
 - **Auteurs** : Timothé (Tech Lead), Julie (Produit / Business)
 
 ## 1. Contexte
@@ -99,7 +99,7 @@ Quel rendu choisir par type de page pour réduire la charge pendant les pics ×1
 - **Impact équipe** : Timothé maintient les conventions ; Émilie vérifie leur fonctionnement avec l'hébergement ; Julie fixe la fraîcheur acceptable ; Vic contrôle l'isolation des sessions.
 - **Condition de réexamen** : revoir une famille de pages si les essais ×10 échouent aux objectifs convenus, si le délai d'invalidation dépasse la tolérance produit ou si un changement de Next.js ou d'hébergement modifie les garanties du cache. Toute fuite entre sessions impose une correction immédiate et la suspension du cache concerné.
 
-## Liens
+### Impacts
 
 - [ADR-0001 — Stack technique](0001-stack-technique.md)
 - [ADR-0002 — Service de paiement](0002-service-paiement.md)

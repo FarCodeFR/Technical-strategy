@@ -7,7 +7,7 @@ Ce dépôt documente les décisions d'architecture de Looply sous forme d'ADR (*
 - **Cours** : Stratégie technique — M2 Lead Developer Front-End, ECV Nantes, groupe B.
 - **Auteurs** : Julie (Produit / Business), Émilie (Architecte / Infra), Vic (Sécurité / Conformité), Timothé (Tech Lead).
 - **Dernière mise à jour** : 18/12/2026.
-- **État du dossier** : les huit ADR sont rédigés et au statut **À valider**. La validation collective et les vérifications sur l'application restent à réaliser.
+- **État du dossier** : les ADR 0001 à 0007 sont au statut **À valider** ; l'ADR-0008 (benchmark) reste **Proposée**. La validation collective et les vérifications sur l'application restent à réaliser.
 
 ## Sommaire
 
@@ -72,14 +72,14 @@ Les cinq axes transversaux sont la **scalabilité**, la **fiabilité**, la **sé
 - **[Synthèse des décisions](docs/adr.md)** : rédigée, avec contexte, options, choix proposés et ordre de mise en œuvre ; à valider.
 - **[Architecture cible](docs/Architecture-cible.md)** : trajectoire, organisation et critères de déclenchement documentés ; coûts partiels calculés à partir des hypothèses initiales. Rémunérations, locaux, charges employeur et devis de services restent à confirmer.
 - **ADR 0001 à 0007** : contextes, parties prenantes, facteurs, options, décisions et conséquences complétés ; à valider.
-- **[Benchmark 0008](docs/adr/0008-benchmark-stacks.md)** : pondération et notes préexistantes conservées, calculs vérifiés, limites et conditions de réexamen précisées ; à valider.
+- **[Benchmark 0008](docs/adr/0008-benchmark-stacks.md)** : version atelier / main conservée (statut **Proposée**, 27/11/2026) ; à relire en groupe.
 - **Restitution finale** : support pour la séance 6 non présent dans le dépôt.
 
 L'avancement distingue la rédaction terminée, la validation par le groupe et la mise en œuvre dans l'application. Aucun test de charge ni déploiement n'est attesté par ce dépôt documentaire.
 
 ## 5. Registre des ADR
 
-Tous les ADR portent le statut **À valider**, daté du **18/12/2026**. Les décisions concernent principalement les horizons un et trois ans, les six mois constituant l'existant déclaré.
+Les ADR 0001 à 0007 sont au statut **À valider** (dates du 01/12 au 12/12/2026). L'ADR-0008 est **Proposée** (27/11/2026). Les décisions concernent principalement les horizons un et trois ans, les six mois constituant l'existant déclaré.
 
 ### ADR-0001 — [Choix de la stack technique](docs/adr/0001-stack-technique.md)
 
@@ -132,6 +132,7 @@ Tous les ADR portent le statut **À valider**, daté du **18/12/2026**. Les déc
 
 ### ADR-0008 — [Benchmark comparatif de stacks](docs/adr/0008-benchmark-stacks.md)
 
+- **Statut** : Proposée (27/11/2026).
 - **Type** : Applicatif.
 - **Question** : quelle stack backend et quel hébergement répondent le mieux aux critères pondérés ?
 - **Options** : Next.js + Firebase ; Next.js + API + PostgreSQL sur conteneurs managés ; microservices sur Kubernetes.

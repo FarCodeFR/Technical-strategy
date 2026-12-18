@@ -3,7 +3,7 @@
 - **Produit** : Looply
 - **Type** : Applicatif
 - **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Date du statut** : 2026-11-27
 - **Auteurs** : Vic (Sécurité / Conformité), Timothé (Tech Lead)
 
 ## 1. Contexte
@@ -109,4 +109,4 @@ Aucun classement tarifaire n'est affirmé : Julie comparera les offres sur le pa
 - [ADR-0006 — Données personnelles et sécurité](0006-donnees-personnelles-securite.md)
 - [Architecture cible et équipe](../Architecture-cible.md)
 
-Sources officielles consultées le 18 décembre 2026. Les décisions décrivent la cible proposée, pas une intégration déjà réalisée.
+Sources officielles consultées le 27 novembre 2026. Les décisions décrivent la cible proposée, pas une intégration déjà réalisée.

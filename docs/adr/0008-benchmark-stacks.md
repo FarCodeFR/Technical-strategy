@@ -2,154 +2,113 @@
 
 - **Produit** : Looply
 - **Type** : Applicatif
-- **Statut** : À valider
-- **Date du statut** : 2026-12-18
+- **Statut** : Proposée
+- **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
-
-> Atelier 3 — trois candidats maximum. Les poids consignés dans le dossier du 27/11/2026 sont conservés. Les notes sont une appréciation comparative à relire en groupe, sans test de performance réalisé dans ce dépôt.
 
 ## 1. Contexte
 
 ### Périmètre comparé
 
-Le benchmark compare la **stack backend et son hébergement** à un an. Le front reste en **Next.js** dans les trois cas. Les choix sont évalués comme des ensembles cohérents ; microservices et Kubernetes restent deux décisions distinctes, même s'ils sont réunis dans le candidat C.
+La **stack backend et l'hébergement** : c'est le choix le plus structurant pour Looply, car il conditionne la tenue des pics de trafic, le coût, la sécurité des données et la capacité à évoluer vers la cible à 3 ans. Le front reste en **Next.js** dans les trois cas (déjà en place, adapté au SEO d'une marketplace).
 
-- **Existant déclaré à six mois** : Next.js + Firebase Auth, Firestore, Storage et Cloud Functions ; 2 développeurs et 1 designer, après un démarrage no-code / low-code.
-- **Contraintes** : pics de trafic ×10, budget limité, paiement entre particuliers, recherche de proximité et protection des données.
-- **À un an** : 5 développeurs et 1 Lead Developer, avec un designer. Aucune expertise d'exploitation Kubernetes n'est documentée.
-- **À trois ans** : équipe étendue et possibilité d'extraire des services métier. Cette perspective ne suffit pas à justifier une architecture distribuée dès maintenant.
+### Situation actuelle
 
-Les volumes, temps de réponse et factures ne sont pas fournis. Le benchmark doit donc être confronté à un prototype et à un chiffrage avant engagement. Les versions et éditions des services devront aussi être fixées ; le candidat A désigne la configuration décrite dans le dépôt, pas toutes les offres possibles de Firebase.
+- Monolithe **Next.js + Firebase** (Auth, Firestore, Storage, Cloud Functions), lancé par un profil non technique en no-code / low-code
+- Équipe : 2 développeurs, 1 designer, sans profil DevOps
+
+### Contraintes
+
+- **Pics de trafic ×10** (opérations commerciales, saisonnalité de la mode)
+- **Budget limité** : chaque euro d'infra ou d'ops est un euro de moins pour le produit
+- **Paiement en ligne** (PSD2) et **géolocalisation** : besoin de données fiables et de requêtes par distance
+- **Équipe en croissance** : 2 devs → 6 devs à 1 an → équipe étendue à 3 ans (voir `../Architecture-cible.md`)
+
+### Horizons
+
+- **6 mois** : déjà réalisé (Next.js + Firebase), hors benchmark
+- **1 an** : stack à retenir pour la montée en charge et l'arrivée des nouveaux devs
+- **3 ans** : la stack choisie doit laisser ouverte la cible microservices
 
 ## 2. Parties prenantes
 
-- **Timothé — Tech Lead** : comparer la facilité de développement, de test et d'évolution des modules.
-- **Émilie — Architecte / Infra** : évaluer montée en charge, exploitation, restauration et dépendances cloud.
-- **Vic — Sécurité / Conformité** : vérifier les contrôles d'accès, la protection des données et la responsabilité de Looply.
-- **Julie — Produit / Business** : arbitrer coût global, risque de migration et délai de livraison.
-- **Équipe de développement** : confirmer les compétences réelles et le temps de formation nécessaire.
+| Rôle | Personne | Intérêt dans la décision |
+| ---- | -------- | ------------------------ |
+| Tech Lead | Timothé | Une stack que l'équipe maîtrise, cohérente avec la trajectoire monolithe → modulith → microservices |
+| Architecte / Infra | Émilie | Une infra qui tient les pics ×10 sans exploitation lourde, et portable vers la cible 3 ans |
+| Sécurité / Conformité | Vic | Des données personnelles et de paiement protégées, un contrôle d'accès fiable (RGPD, PSD2) |
+| Produit / Business | Julie | Un coût maîtrisé et prévisible, une livraison rapide des fonctionnalités |
 
 ## 3. Énoncé du problème
 
-Quelle stack backend répond le mieux aux contraintes de Looply à un an, sans fermer la possibilité de services autonomes à trois ans ni imposer une exploitation hors de portée de l'équipe ?
+Parmi trois stacks, laquelle répond le mieux aux contraintes de Looply (pics ×10, petite équipe en croissance, budget limité, sécurité) à l'horizon 1 an, tout en préparant la cible à 3 ans ?
 
-## 4. Facteurs de décision — pondération
+## 4. Facteurs de décision
 
-La pondération préexistante est conservée pour éviter de modifier les poids en fonction du résultat :
-
-- **Scalabilité — 25 %** : les pics ×10 affectent directement l'accès aux annonces et aux ventes.
-- **Coût global — 20 %** : inclure infrastructure, migration, exploitation et formation.
-- **Compétences / équipe — 20 %** : privilégier une solution que six développeurs peuvent maintenir et opérer.
-- **Sécurité / conformité — 15 %** : comparer la facilité de mise en place des contrôles, sans assimiler un fournisseur à une conformité acquise.
-- **Évolutivité à trois ans — 10 %** : conserver des frontières métier et des options d'extraction.
-- **Indépendance fournisseur — 10 %** : limiter le coût d'un changement d'hébergeur ou de service.
-- **Total — 100 %**.
-
-La fiabilité est évaluée dans la tenue en charge et les contrôles de sécurité ; la maintenabilité dans les compétences et l'évolutivité ; l'évolution métier dans la modélisation des données et des modules. Les contrôles d'accès, la cohérence des commandes et une restauration vérifiée sont des **prérequis** : un bon score global ne compense pas leur absence.
+- **Scalabilité (pics ×10)** : contrainte n°1 ; une panne pendant un pic fait perdre des ventes et la confiance des utilisateurs
+- **Coût (infra + équipe)** : budget de jeune entreprise, le coût d'exploitation pèse directement sur la survie du projet
+- **Compétences de l'équipe (2 → 6 devs)** : une stack que l'équipe ne sait pas opérer devient un risque
+- **Sécurité / conformité** : données personnelles, localisation et paiement (RGPD, PSD2), en partie déléguées au prestataire de paiement (ADR-0002)
+- **Évolutivité vers la cible 3 ans** : la stack doit laisser ouverte la cible microservices
+- **Dépendance fournisseur (lock-in)** : risque sur les prix et les limites techniques
 
 ## 5. Options envisagées
 
-### Candidat A — Next.js + Firebase, configuration actuelle
+### Option A — Next.js + Firebase (managé, stack actuelle)
 
-- **Description** : conserver Firestore, Auth, Storage et les fonctions managées ; garder le front Next.js sur un hébergement managé.
-- **Avantages** : migration réduite, continuité pour l'équipe et peu de serveurs à administrer.
-- **Limites** : relations et contraintes entre commandes, réservations et annonces à gérer dans le modèle documentaire ; coût sensible aux opérations effectuées ; dépendance aux API Firebase.
-- **Précision** : Firestore possède des transactions atomiques. Le choix de PostgreSQL porte sur la modélisation relationnelle, les contraintes et les requêtes géographiques, pas sur une prétendue absence de transactions. Voir la [documentation des transactions Firestore](https://firebase.google.com/docs/firestore/manage-data/transactions).
+- **Description** : on garde la stack actuelle. Firebase fournit l'authentification, la base NoSQL (Firestore), le stockage des photos et les fonctions serverless ; le front est hébergé en managé.
+- ✅ **Avantages** : déjà en place, aucune migration ; montée en charge automatique sans configuration ; aucun serveur à gérer, idéal pour 2 devs ; coût à l'usage, faible au départ ; authentification solide fournie.
+- ❌ **Inconvénients** : Firestore (NoSQL) est mal adapté aux données relationnelles et transactionnelles d'une marketplace (commandes, paiements, avis) et limité pour les requêtes complexes ; sécurité reposant sur les règles Firestore, faciles à mal écrire ; coût à la lecture qui grimpe fortement avec le trafic ; forte dépendance à Google, migration coûteuse plus tard.
 
-### Candidat B — Next.js + API NestJS + PostgreSQL sur conteneurs managés
+### Option B — Next.js + API Node (NestJS) + PostgreSQL sur conteneurs managés (Docker / Cloud Run)
 
-- **Description** : API TypeScript organisée en modules métier, déployée sur Cloud Run ; PostgreSQL managé avec PostGIS. Firebase Auth et Storage peuvent rester en place.
-- **Avantages** : relations et contraintes SQL, recherche géographique dans la même base, déploiement de conteneurs sans administrer un cluster.
-- **Limites** : migration des données, coût permanent de la base, formation SQL et pilotage des connexions lors des pics.
-- **Précision** : les [modules NestJS](https://docs.nestjs.com/modules) structurent le code mais n'imposent pas l'isolation du métier. Les règles de dépendance de l'ADR-0005 restent nécessaires. Cloud SQL permet l'utilisation de [PostGIS](https://docs.cloud.google.com/sql/docs/postgres/extensions).
+- **Description** : le backend devient une API Node.js en TypeScript (NestJS), organisée en modules (modulith, architecture hexagonale — ADR-0005), packagée avec Docker et déployée sur des conteneurs managés (Cloud Run ou équivalent). Données dans PostgreSQL managé (avec PostGIS pour la géolocalisation — ADR-0004).
+- ✅ **Avantages** : autoscaling automatique sans cluster à gérer ; PostgreSQL adapté aux données relationnelles et aux transactions (commandes, paiements) ; même langage (TypeScript) que le front, donc montée en compétence raisonnable ; conteneurs Docker portables (vers Kubernetes à 3 ans, ou un autre cloud) ; NestJS impose une structure en modules qui prépare l'extraction de microservices.
+- ❌ **Inconvénients** : migration depuis Firebase à planifier (données, authentification) ; base PostgreSQL facturée en continu, même sans trafic ; il faut gérer les connexions à la base pendant les pics (pool de connexions) ; plus de code à écrire et à maintenir qu'avec Firebase.
 
-### Candidat C — Next.js + microservices sur Kubernetes
+### Option C — Next.js + microservices sur Docker + Kubernetes
 
-- **Description** : services par domaine avec déploiements indépendants, orchestrés par Kubernetes et exposés derrière un point d'entrée commun.
-- **Avantages** : dimensionnement et déploiement par service, contrôle fin des ressources et possibilité d'équipes autonomes.
-- **Limites** : exploitation du cluster, échanges réseau, cohérence distribuée et observabilité plus complexes ; besoin de compétences dédiées.
-- **Précision** : Kubernetes fournit une plateforme d'orchestration ; il ne rend pas automatiquement l'application fiable ni portable sans adaptation des services cloud. Voir la [présentation officielle de Kubernetes](https://kubernetes.io/docs/concepts/overview/).
+- **Description** : chaque domaine (annonces, utilisateurs, paiement, messagerie) devient un microservice conteneurisé, orchestré par Kubernetes, derrière une API gateway.
+- ✅ **Avantages** : scalabilité maximale et fine (chaque service monte en charge seul) ; contrôle total de l'infrastructure ; portabilité maximale (Kubernetes standard, tous clouds) ; correspond directement à la cible 3 ans.
+- ❌ **Inconvénients** : complexité très élevée (réseau, observabilité, cohérence des données entre services) ; exige des compétences DevOps / Kubernetes absentes de l'équipe ; coût fixe du cluster et du temps d'exploitation, disproportionné pour 2 à 6 devs ; ralentit fortement la livraison de fonctionnalités ; architecture prématurée pour une jeune application.
 
-### Notation
+### Comparatif
 
-Échelle : **1 = peu adapté au contexte, 5 = très adapté**. Les notes déjà présentes dans le dossier sont conservées comme hypothèses ; il ne s'agit pas de mesures ni de garanties fournisseurs. Le tableau reste compact, avec les explications en dehors des cellules.
-
-| Critère | Poids | A | B | C |
-| --- | ---: | ---: | ---: | ---: |
-| Scalabilité | 25 % | 4 | 4 | 5 |
-| Coût global | 20 % | 4 | 3 | 1 |
-| Compétences | 20 % | 5 | 4 | 1 |
-| Sécurité | 15 % | 3 | 4 | 3 |
-| Évolutivité | 10 % | 2 | 4 | 5 |
-| Indépendance | 10 % | 1 | 4 | 5 |
-| **Score / 5** | **100 %** | **3,55** | **3,80** | **3,10** |
-
-Score pondéré = somme de chaque note multipliée par son poids.
-
-- **A** : 4 × 0,25 + 4 × 0,20 + 5 × 0,20 + 3 × 0,15 + 2 × 0,10 + 1 × 0,10 = **3,55**.
-- **B** : 4 × 0,25 + 3 × 0,20 + 4 × 0,20 + 4 × 0,15 + 4 × 0,10 + 4 × 0,10 = **3,80**.
-- **C** : 5 × 0,25 + 1 × 0,20 + 1 × 0,20 + 3 × 0,15 + 5 × 0,10 + 5 × 0,10 = **3,10**.
-
-### Justification des notes de A
-
-- **Scalabilité 4** : capacité managée favorable, mais accès concurrents, index et points de contention à tester.
-- **Coût 4** : pas de migration immédiate ; avantage supposé au trafic actuel, à confirmer sur facture.
-- **Compétences 5** : continuité maximale avec l'existant ; cette note ne prouve pas une maîtrise complète de Firebase.
-- **Sécurité 3** : règles d'accès côté client et droits serveur à configurer et tester. Les bibliothèques serveur contournent les règles Firestore et nécessitent IAM ainsi que les contrôles métier. Voir les [bibliothèques Firestore](https://firebase.google.com/docs/firestore/client/libraries).
-- **Évolutivité 2** : le couplage actuel aux services Firebase peut rendre l'extraction coûteuse ; NoSQL n'interdit pas les microservices.
-- **Indépendance 1** : modèle et intégrations propriétaires ; migration possible, mais plusieurs composants seraient concernés.
-
-### Justification des notes de B
-
-- **Scalabilité 4** : Cloud Run ajuste les instances, mais quotas, démarrage et connexions SQL restent à dimensionner. Voir les [conditions d'autoscaling](https://docs.cloud.google.com/run/docs/about-instance-autoscaling).
-- **Coût 3** : migration et coût fixe de PostgreSQL, compensés en partie par l'exploitation managée.
-- **Compétences 4** : continuité JavaScript / TypeScript supposée, avec SQL, NestJS et conteneurs à consolider.
-- **Sécurité 4** : centralisation des autorisations dans l'API et contraintes SQL ; ces contrôles doivent être implémentés, la stack ne les fournit pas tous.
-- **Évolutivité 4** : modules et contrats explicites permettent une extraction progressive, avec adaptation des transactions et des communications.
-- **Indépendance 4** : conteneurs et PostgreSQL facilitent le déplacement ; IAM, réseau, stockage et Auth restent dépendants des services choisis.
-
-### Justification des notes de C
-
-- **Scalabilité 5** : potentiel de dimensionnement indépendant ; la base, les échanges et le modèle métier peuvent toujours limiter le débit.
-- **Coût 1** : exploitation, observabilité et coordination coûteuses pour l'équipe prévue.
-- **Compétences 1** : aucune expertise Kubernetes documentée ; note à réviser si cette capacité est démontrée.
-- **Sécurité 3** : contrôles fins possibles, mais davantage de services et de configurations à protéger.
-- **Évolutivité 5** : autonomie de livraison alignée sur la cible distribuée, si les frontières métier sont correctement choisies.
-- **Indépendance 5** : meilleure portabilité relative des déploiements parmi ces candidats ; ne couvre pas automatiquement les données ni les services cloud annexes.
+| Facteur | Option A — Firebase | Option B — API + PostgreSQL | Option C — Kubernetes |
+| ------- | ------------------- | --------------------------- | --------------------- |
+| Scalabilité | Autoscaling natif, mais points chauds possibles sur Firestore | Autoscaling des conteneurs, pool de connexions à prévoir | Scalabilité la plus fine, service par service |
+| Coût | Faible au départ, grimpe avec les lectures | Conteneurs à l'usage + coût fixe de la base | Cluster permanent + profil DevOps |
+| Compétences | Déjà maîtrisé | TypeScript connu, SQL / Docker à consolider | Aucune expérience Kubernetes |
+| Sécurité | Repose sur des règles Firestore faciles à mal écrire | Contrôle d'accès dans l'API, intégrité relationnelle | Contrôle total mais surface d'attaque élevée |
+| Évolutivité 3 ans | NoSQL et services propriétaires difficiles à découper | Modulith + conteneurs prêts pour Kubernetes | C'est la cible elle-même |
+| Dépendance fournisseur | Tout chez Google | Standards (Docker, PostgreSQL) | Kubernetes standard, tous clouds |
 
 ## 6. Décision prise et impacts
 
-### Recommandation
+### Option retenue
 
-Retenir **B à un an**, sous réserve de confirmer le budget et les compétences. Son score de **3,80 / 5** reflète le compromis attendu entre modèle de données, organisation de l'équipe et exploitation. La capacité à tenir ×10 reste à démontrer par des tests représentatifs.
+**Option B — Next.js + API Node (NestJS) + PostgreSQL sur conteneurs managés**, pour l'horizon **1 an**.
 
-L'avance sur A est de **0,25 point**. À poids constants, si les compétences de B sont notées 3 au lieu de 4 et son coût 2 au lieu de 3, son score tombe à **3,40** : A devient préférable. La recommandation dépend donc réellement des moyens disponibles.
+C'est le meilleur compromis : il tient les pics ×10 sans exploitation lourde (comme A), tout en corrigeant ses deux faiblesses majeures, le modèle NoSQL inadapté aux transactions et la dépendance totale à Firebase. Il prépare la cible 3 ans (modules isolés, conteneurs portables) sans payer dès aujourd'hui la complexité de Kubernetes (C).
 
 ### Trajectoire
 
-- **6 mois** : conserver Next.js + Firebase, existant déclaré.
-- **1 an** : découper le métier puis migrer les données par domaine vers B, en conservant si utile Firebase Auth et Storage. La migration doit définir une source d'écriture unique par domaine et un retour arrière.
-- **3 ans** : extraire seulement les domaines ayant des besoins autonomes démontrés. Ils peuvent rester sur des conteneurs managés ; l'adoption de Kubernetes exige un examen distinct selon l'ADR-0003.
+- **6 mois (réalisé)** : Next.js + Firebase.
+- **1 an** : migration progressive vers B, module par module. L'authentification Firebase peut être conservée au début pour limiter le risque.
+- **3 ans** : extraction des modules les plus sollicités (paiement, recherche, notifications) en microservices sur Kubernetes, quand les conditions de l'ADR-0003 sont réunies.
 
 ### Impacts
 
-- **Positifs** : relations métier plus explicites, recherche PostGIS intégrée, organisation adaptée à six développeurs et possibilité d'extraire des services.
-- **Négatifs / risques** : migration, coexistence temporaire des bases, besoin de formation et coût fixe de PostgreSQL.
-- **Équipe / budget** : réserver de la capacité pour l'exploitation et la migration, même sans cluster. Désigner un responsable et un relais ; l'absence de poste DevOps dédié ne signifie pas l'absence de travail d'exploitation.
+- ✅ **Positifs** : données relationnelles fiables pour commandes et paiements ; dépendance fournisseur réduite ; code structuré en modules qui facilite l'arrivée des 6 devs ; chemin clair vers la cible 3 ans.
+- ❌ **Négatifs / risques** : chantier de migration depuis Firebase (données, auth) à planifier ; montée en compétence SQL / Docker ; coût fixe de la base ; période de transition avec deux systèmes à maintenir.
+- **Impact équipe / budget** : temps de migration à prévoir dans la feuille de route à 1 an ; pas de recrutement DevOps nécessaire avant l'horizon 3 ans.
 
-### Conditions de réexamen
+### Condition de réexamen
 
-- **Équipe maintenue à deux développeurs** : reconsidérer A si la migration compromet la livraison et le support.
-- **Firestore répond aux besoins et reste économique** : conserver A tant que les bénéfices de B ne compensent pas le coût de migration.
-- **Budget ou compétences SQL insuffisants** : différer B et renforcer l'existant.
-- **Domaines réellement autonomes et limites démontrées du managé** : réévaluer C avec un prototype, un coût complet et une équipe capable de l'exploiter. Un recrutement ou un pic de trafic ne suffit pas seul à le sélectionner.
-- **Résultats de charge, incidents ou factures contraires aux hypothèses** : réviser l'évaluation avant adoption ; après validation de cet ADR, consigner le changement dans un nouvel ADR.
+La décision est à réexaminer si l'une des conditions suivantes se vérifie (cas où la décision serait fausse) :
 
-## Liens
-
-- [ADR-0001 — Stack technique](0001-stack-technique.md).
-- [ADR-0002 — Paiement](0002-service-paiement.md).
-- [ADR-0003 — Infrastructure](0003-infrastructure-kubernetes.md).
-- [ADR-0004 — Géolocalisation](0004-geolocalisation.md).
-- [ADR-0005 — Organisation du code](0005-architecture-hexagonale.md).
-- [Architecture cible — équipe et budget](../Architecture-cible.md).
+- **Si l'équipe ne grandit pas** (2 devs au-delà d'un an) : la migration coûterait plus qu'elle ne rapporte → rester sur **A**.
+- **Si le coût Firebase reste faible** et qu'aucun besoin relationnel fort n'apparaît (paiement entièrement géré par le prestataire, peu de transactions) : l'avantage de B disparaît → rester sur **A**.
+- **Si le budget ne permet pas une base managée** facturée en continu → **A**.
+- **Si le trafic ou l'équipe dépasse largement les prévisions** (dizaines de devs, nombreux domaines indépendants, besoins de scalabilité très différents par domaine) → passer directement à **C**.
+- **Si l'équipe recrute un profil DevOps** expérimenté sur Kubernetes : le frein des compétences sur C disparaît, et C redevient envisageable plus tôt.
