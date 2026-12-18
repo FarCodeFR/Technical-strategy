@@ -14,12 +14,12 @@
 
 ## 2. Parties prenantes
 
-| Rôle | Personne | Intérêt dans la décision |
-| ---- | -------- | ------------------------ |
-| Tech Lead | Timothé | … |
-| Architecte / Infra | Émilie | … |
-| Sécurité / Conformité | Vic | … |
-| Produit / Business | Julie | … |
+| Rôle                  | Personne |
+| --------------------- | -------- |
+| Tech Lead             | Timothé  |
+| Architecte / Infra    | Émilie   |
+| Sécurité / Conformité | Vic      |
+| Produit / Business    | Julie    |
 
 ## 3. Énoncé du problème
 
@@ -54,17 +54,6 @@ Comment protéger les données des utilisateurs (profil, localisation, messageri
 - ✅ Avantages : …
 - ❌ Inconvénients : …
 
-### Comparatif
-
-| Facteur | Option 1 | Option 2 | Option 3 |
-| ------- | -------- | -------- | -------- |
-| Scalabilité | | | |
-| Fiabilité | | | |
-| Sécurité | | | |
-| Évolution métier | | | |
-| Maintenabilité | | | |
-| Coût | | | |
-
 ## 6. Décision prise et impacts
 
 ### Option retenue
@@ -75,7 +64,3 @@ Comment protéger les données des utilisateurs (profil, localisation, messageri
 
 - ✅ Positifs : …
 - ❌ Négatifs / risques : …
-
-### Condition de réexamen
-
-…

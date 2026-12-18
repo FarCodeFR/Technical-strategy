@@ -25,12 +25,12 @@ Looply est une marketplace entre particuliers : l'acheteur paie en ligne, le ven
 
 ## 2. Parties prenantes
 
-| Rôle | Personne | Intérêt dans la décision |
-| ---- | -------- | ------------------------ |
-| Tech Lead | Timothé | … |
-| Architecte / Infra | Émilie | … |
-| Sécurité / Conformité | Vic | … |
-| Produit / Business | Julie | … |
+| Rôle                  | Personne |
+| --------------------- | -------- |
+| Tech Lead             | Timothé  |
+| Architecte / Infra    | Émilie   |
+| Sécurité / Conformité | Vic      |
+| Produit / Business    | Julie    |
 
 ## 3. Énoncé du problème
 
@@ -66,18 +66,6 @@ Faut-il construire le paiement nous-mêmes ou le déléguer à un prestataire, e
 - ✅ Avantages : …
 - ❌ Inconvénients : …
 
-### Comparatif
-
-| Facteur | Option 1 | Option 2 | Option 3 |
-| ------- | -------- | -------- | -------- |
-| Sécurité / conformité | | | |
-| Scalabilité | | | |
-| Fiabilité | | | |
-| Évolution métier | | | |
-| Maintenabilité | | | |
-| Coût | | | |
-| Délai | | | |
-
 ## 6. Décision prise et impacts
 
 ### Option retenue
@@ -88,7 +76,3 @@ Faut-il construire le paiement nous-mêmes ou le déléguer à un prestataire, e
 
 - ✅ Positifs : …
 - ❌ Négatifs / risques : …
-
-### Condition de réexamen
-
-…
