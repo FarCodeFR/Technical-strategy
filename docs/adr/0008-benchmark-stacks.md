@@ -5,8 +5,6 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
-- **ADR liés** : ADR-0001 (stack technique, s'appuie sur ce benchmark), ADR-0002 (paiement), ADR-0003 (infrastructure), ADR-0004 (géolocalisation), ADR-0005 (architecture hexagonale)
-- **Documents liés** : `../Architecture-cible.md` (équipe et budget par horizon)
 
 ## 1. Contexte
 

@@ -5,7 +5,6 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
-- **ADR liés** : ADR-0001 (stack)
 
 ## 1. Contexte
 

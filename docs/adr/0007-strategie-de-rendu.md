@@ -5,7 +5,6 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Julie (Produit / Business)
-- **ADR liés** : ADR-0001 (stack), ADR-0003 (infrastructure)
 
 ## 1. Contexte
 

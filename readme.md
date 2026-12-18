@@ -155,7 +155,6 @@ La **date du statut** est mise à jour à chaque changement de statut.
 - **Statut** : Proposée | À valider | Validée | Remplacée par ADR-XXXX | Dépréciée
 - **Date du statut** : AAAA-MM-JJ
 - **Auteurs** : …
-- **ADR liés** : ADR-XXXX (sujet), …
 
 ## 1. Contexte
 
@@ -198,7 +197,7 @@ Critères de choix : performance, coût, sécurité, scalabilité, compétences,
 …
 ```
 
-> Un ADR contient **uniquement** l'en-tête et les sections 1 à 6 : les liens vers les autres ADR et documents vont dans l'en-tête (**ADR liés**, **Documents liés**), pas dans une section en plus.
+> Un ADR contient **uniquement** l'en-tête et les sections 1 à 6.
 
 ### Règles de qualité
 
@@ -261,7 +260,7 @@ Critères de choix : performance, coût, sécurité, scalabilité, compétences,
 
 ### Pour chaque ADR (0001 à 0008)
 
-- [ ] En-tête complet : **produit**, **type** (applicatif / fonctionnel), **statut**, **date du statut**, auteurs, ADR liés
+- [ ] En-tête complet : **produit**, **type** (applicatif / fonctionnel), **statut**, **date du statut**, auteurs
 - [ ] **1. Contexte** : situation, contraintes, horizons 1 an et 3 ans
 - [ ] **2. Parties prenantes** : rôle et intérêt de chacun dans la décision
 - [ ] **3. Énoncé du problème** : une question précise à trancher

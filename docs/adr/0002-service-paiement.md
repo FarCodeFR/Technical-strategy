@@ -5,7 +5,6 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Vic (Sécurité / Conformité), Timothé (Tech Lead)
-- **ADR liés** : ADR-0001 (stack), ADR-0003 (infrastructure), ADR-0006 (données personnelles / sécurité)
 
 ## 1. Contexte
 

@@ -5,7 +5,6 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Vic (Sécurité / Conformité), Timothé (Tech Lead)
-- **ADR liés** : ADR-0002 (paiement), ADR-0004 (géolocalisation)
 
 ## 1. Contexte
 

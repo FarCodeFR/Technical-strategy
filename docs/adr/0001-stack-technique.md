@@ -5,8 +5,6 @@
 - **Statut** : Proposée
 - **Date du statut** : 2026-11-27
 - **Auteurs** : Timothé (Tech Lead), Émilie (Architecte / Infra)
-- **ADR liés** : ADR-0002 (paiement), ADR-0003 (infrastructure), ADR-0008 (benchmark comparatif de stacks, sur lequel s'appuie la décision)
-- **Documents liés** : `../adr.md` (note de cadrage), `../Architecture-cible.md` (équipe et budget par horizon)
 
 ## 1. Contexte
 
