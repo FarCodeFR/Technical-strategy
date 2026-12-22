@@ -8,10 +8,6 @@
 
 ## 1. Contexte
 
-### Périmètre comparé
-
-La **stack backend et l'hébergement** : c'est le choix le plus structurant pour Looply, car il conditionne la tenue des pics de trafic, le coût, la sécurité des données et la capacité à évoluer vers la cible à 3 ans. Le front reste en **Next.js** dans les trois cas (déjà en place, adapté au SEO d'une marketplace).
-
 ### Situation actuelle
 
 - Monolithe **Next.js + Firebase** (Auth, Firestore, Storage, Cloud Functions), lancé par un profil non technique en no-code / low-code
@@ -32,12 +28,12 @@ La **stack backend et l'hébergement** : c'est le choix le plus structurant pour
 
 ## 2. Parties prenantes
 
-| Rôle | Personne | Intérêt dans la décision |
-| ---- | -------- | ------------------------ |
-| Tech Lead | Timothé | Une stack que l'équipe maîtrise, cohérente avec la trajectoire monolithe → modulith → microservices |
-| Architecte / Infra | Émilie | Une infra qui tient les pics ×10 sans exploitation lourde, et portable vers la cible 3 ans |
-| Sécurité / Conformité | Vic | Des données personnelles et de paiement protégées, un contrôle d'accès fiable (RGPD, PSD2) |
-| Produit / Business | Julie | Un coût maîtrisé et prévisible, une livraison rapide des fonctionnalités |
+| Rôle                  | Personne |
+| --------------------- | -------- |
+| Tech Lead             | Timothé  |
+| Architecte / Infra    | Émilie   |
+| Sécurité / Conformité | Vic      |
+| Produit / Business    | Julie    |
 
 ## 3. Énoncé du problème
 
@@ -72,43 +68,4 @@ Parmi trois stacks, laquelle répond le mieux aux contraintes de Looply (pics ×
 - ✅ **Avantages** : scalabilité maximale et fine (chaque service monte en charge seul) ; contrôle total de l'infrastructure ; portabilité maximale (Kubernetes standard, tous clouds) ; correspond directement à la cible 3 ans.
 - ❌ **Inconvénients** : complexité très élevée (réseau, observabilité, cohérence des données entre services) ; exige des compétences DevOps / Kubernetes absentes de l'équipe ; coût fixe du cluster et du temps d'exploitation, disproportionné pour 2 à 6 devs ; ralentit fortement la livraison de fonctionnalités ; architecture prématurée pour une jeune application.
 
-### Comparatif
-
-| Facteur | Option A — Firebase | Option B — API + PostgreSQL | Option C — Kubernetes |
-| ------- | ------------------- | --------------------------- | --------------------- |
-| Scalabilité | Autoscaling natif, mais points chauds possibles sur Firestore | Autoscaling des conteneurs, pool de connexions à prévoir | Scalabilité la plus fine, service par service |
-| Coût | Faible au départ, grimpe avec les lectures | Conteneurs à l'usage + coût fixe de la base | Cluster permanent + profil DevOps |
-| Compétences | Déjà maîtrisé | TypeScript connu, SQL / Docker à consolider | Aucune expérience Kubernetes |
-| Sécurité | Repose sur des règles Firestore faciles à mal écrire | Contrôle d'accès dans l'API, intégrité relationnelle | Contrôle total mais surface d'attaque élevée |
-| Évolutivité 3 ans | NoSQL et services propriétaires difficiles à découper | Modulith + conteneurs prêts pour Kubernetes | C'est la cible elle-même |
-| Dépendance fournisseur | Tout chez Google | Standards (Docker, PostgreSQL) | Kubernetes standard, tous clouds |
-
 ## 6. Décision prise et impacts
-
-### Option retenue
-
-**Option B — Next.js + API Node (NestJS) + PostgreSQL sur conteneurs managés**, pour l'horizon **1 an**.
-
-C'est le meilleur compromis : il tient les pics ×10 sans exploitation lourde (comme A), tout en corrigeant ses deux faiblesses majeures, le modèle NoSQL inadapté aux transactions et la dépendance totale à Firebase. Il prépare la cible 3 ans (modules isolés, conteneurs portables) sans payer dès aujourd'hui la complexité de Kubernetes (C).
-
-### Trajectoire
-
-- **6 mois (réalisé)** : Next.js + Firebase.
-- **1 an** : migration progressive vers B, module par module. L'authentification Firebase peut être conservée au début pour limiter le risque.
-- **3 ans** : extraction des modules les plus sollicités (paiement, recherche, notifications) en microservices sur Kubernetes, quand les conditions de l'ADR-0003 sont réunies.
-
-### Impacts
-
-- ✅ **Positifs** : données relationnelles fiables pour commandes et paiements ; dépendance fournisseur réduite ; code structuré en modules qui facilite l'arrivée des 6 devs ; chemin clair vers la cible 3 ans.
-- ❌ **Négatifs / risques** : chantier de migration depuis Firebase (données, auth) à planifier ; montée en compétence SQL / Docker ; coût fixe de la base ; période de transition avec deux systèmes à maintenir.
-- **Impact équipe / budget** : temps de migration à prévoir dans la feuille de route à 1 an ; pas de recrutement DevOps nécessaire avant l'horizon 3 ans.
-
-### Condition de réexamen
-
-La décision est à réexaminer si l'une des conditions suivantes se vérifie (cas où la décision serait fausse) :
-
-- **Si l'équipe ne grandit pas** (2 devs au-delà d'un an) : la migration coûterait plus qu'elle ne rapporte → rester sur **A**.
-- **Si le coût Firebase reste faible** et qu'aucun besoin relationnel fort n'apparaît (paiement entièrement géré par le prestataire, peu de transactions) : l'avantage de B disparaît → rester sur **A**.
-- **Si le budget ne permet pas une base managée** facturée en continu → **A**.
-- **Si le trafic ou l'équipe dépasse largement les prévisions** (dizaines de devs, nombreux domaines indépendants, besoins de scalabilité très différents par domaine) → passer directement à **C**.
-- **Si l'équipe recrute un profil DevOps** expérimenté sur Kubernetes : le frein des compétences sur C disparaît, et C redevient envisageable plus tôt.

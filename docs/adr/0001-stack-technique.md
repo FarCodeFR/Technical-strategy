@@ -16,24 +16,23 @@
 ### Contraintes
 
 - Pics de trafic ×10
-- Budget et équipe (voir `../Architecture-cible.md`)
+- Budget et équipe
 - Paiement en ligne (PSD2) et géolocalisation
 - Évolution de l'équipe : 2 → 6 → équipe étendue
 
 ### Horizons concernés
 
-- **1 an** : …
+- **1 an** :
 - **3 ans** : …
 
 ## 2. Parties prenantes
 
-| Rôle | Personne | Intérêt dans la décision |
-| ---- | -------- | ------------------------ |
-| Tech Lead | Timothé | … |
-| Architecte / Infra | Émilie | … |
-| Sécurité / Conformité | Vic | … |
-| Produit / Business | Julie | … |
-| Équipe de développement | — | … |
+| Rôle                  | Personne |
+| --------------------- | -------- |
+| Tech Lead             | Timothé  |
+| Architecte / Infra    | Émilie   |
+| Sécurité / Conformité | Vic      |
+| Produit / Business    | Julie    |
 
 ## 3. Énoncé du problème
 
@@ -70,18 +69,6 @@ Faut-il garder, faire évoluer ou remplacer la stack actuelle (Next.js + Firebas
 - ✅ Avantages : …
 - ❌ Inconvénients : …
 
-### Comparatif
-
-| Facteur | Option 1 | Option 2 | Option 3 |
-| ------- | -------- | -------- | -------- |
-| Scalabilité | | | |
-| Fiabilité | | | |
-| Sécurité | | | |
-| Évolution métier | | | |
-| Maintenabilité | | | |
-| Coût | | | |
-| Compétences | | | |
-
 ## 6. Décision prise et impacts
 
 ### Option retenue
@@ -98,7 +85,3 @@ Faut-il garder, faire évoluer ou remplacer la stack actuelle (Next.js + Firebas
 - ✅ Positifs : …
 - ❌ Négatifs / risques : …
 - Impact équipe / budget : …
-
-### Condition de réexamen
-
-…
